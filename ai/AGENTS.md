@@ -1,6 +1,6 @@
-# Global instructions (Claude Code + Codex)
+# Global instructions (Claude Code)
 
-Single file at `~/development/dotfiles/ai/AGENTS.md`, linked as `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.
+Single file at `~/development/dotfiles/ai/AGENTS.md`, linked as `~/.claude/CLAUDE.md`.
 Project rules (the repo's CLAUDE.md / AGENTS.md) always win over these.
 
 ## Communication

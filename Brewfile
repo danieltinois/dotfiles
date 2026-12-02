@@ -68,7 +68,6 @@ cask "spotify"
 
 # --- AI / agents ---
 cask "claude-code"
-cask "codex"
 brew "anomalyco/tap/opencode-v2"
 brew "ast-grep"     # structural search and refactor
 brew "scc"          # code count by language
@@ -76,5 +75,5 @@ brew "typescript-language-server"  # LSP used by Claude Code's typescript-lsp pl
 brew "pyright"      # LSP used by the pyright-lsp plugin
 # cask "wispr-flow"  # voice dictation for prompts (paid; uncomment if you want it)
 # Outside brew:
-# uv tool install "graphifyy[mcp]" && graphify install --platform claude && graphify install --platform codex
-# Global agent instructions: ~/development/dotfiles/ai/AGENTS.md (symlinked as ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md)
+# uv tool install "graphifyy[mcp]" && graphify install --platform claude
+# Global agent instructions: ~/development/dotfiles/ai/AGENTS.md (symlinked as ~/.claude/CLAUDE.md)
