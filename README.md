@@ -20,6 +20,24 @@ Guide and docs page, in English and Brazilian Portuguese: https://danieltinois.g
 | `ai/claude/permissions.json` | Read-only commands and MCP tools that run without a prompt | copy `permissions.allow` into `~/.claude/settings.json` |
 | `ai/skills/save-session` | Session handoff (save and resume) | `~/.claude/skills/save-session` |
 | `ai/skills/project-panel` | Creates and updates the project panel in the Obsidian vault | `~/.claude/skills/project-panel` |
+| `ai/rules/ecc/` | ECC rules, pinned to v2.2.3 (MIT): `common` always loaded; `typescript`/`dart`/`python` only for matching files | `~/.claude/rules/ecc` |
+| `ai/claude/setup-ecc-memory.sh` | Installs the ECC plugin, its rules, pins mcpvault and installs ai-memory | run it by hand in a terminal |
+
+## ECC and the memory layers
+
+[ECC](https://github.com/affaan-m/ECC) (`ecc@ecc` plugin: agents, skills and hooks) on top of this setup, plus
+memory in three layers: the Obsidian vault via the `obsidian` MCP (who I am, projects, notes), graphify (the graph
+of each repo's code) and [ai-memory](https://github.com/akitaonrails/ai-memory) (hooks record each session into a
+local wiki on `127.0.0.1:49374`; no LLM, no API key). `ai/claude/setup-ecc-memory.sh` does it all, with a backup
+of `~/.claude/settings.json` first:
+
+- ECC goes in as a plugin only. Do not also run its `install.sh` or copy its `hooks/hooks.json` (duplicate hooks).
+- `ECC_SESSION_START_CONTEXT=off` in `settings.json` `env`: ai-memory already injects the session brief.
+- The `afplay` Stop sound is dropped (ECC's `desktop-notify` replaces it). `format-on-edit.sh` stays: ECC's
+  formatter only covers JS/TS, this one also does Dart (via `fvm`) and Python.
+- The rules in `AGENTS.md` win over ECC's when they conflict.
+- Undo: `claude plugin uninstall ecc@ecc`, `rm ~/.claude/rules/ecc`, `ai-memory uninstall --apply`, and restore
+  the `settings.json.bak-*`.
 
 ## Claude Code hooks (`~/.claude/settings.json`)
 
@@ -93,6 +111,7 @@ ln -sfn $D/ai/AGENTS.md ~/.claude/CLAUDE.md
 ln -sfn $D/ai/claude/scripts ~/.claude/scripts
 ln -sfn $D/ai/skills/save-session ~/.claude/skills/save-session
 ln -sfn $D/ai/skills/project-panel ~/.claude/skills/project-panel
+bash $D/ai/claude/setup-ecc-memory.sh            # ECC plugin + rules, mcpvault, ai-memory
 ln -sfn $D/ghostty.config ~/.config/ghostty/config
 mkdir -p ~/.config/bat ~/.config/atuin "$HOME/Library/Application Support/lazygit"
 ln -sfn $D/bat.config ~/.config/bat/config
