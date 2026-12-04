@@ -6,27 +6,30 @@ set -euo pipefail
 # --- Dock: hidden, fast, no distractions ---
 defaults write com.apple.dock autohide -bool true
 defaults write com.apple.dock autohide-delay -float 0
-defaults write com.apple.dock autohide-time-modifier -float 0.3
+defaults write com.apple.dock autohide-time-modifier -float 0
 defaults write com.apple.dock tile-size -int 44
 defaults write com.apple.dock magnification -bool false
 defaults write com.apple.dock show-recents -bool false
 defaults write com.apple.dock minimize-to-application -bool true
 defaults write com.apple.dock mru-spaces -bool false          # don't reorder Spaces automatically
 defaults write com.apple.dock expose-group-apps -bool true    # Mission Control grouped by app
-defaults write com.apple.dock expose-animation-duration -float 0.1   # faster Mission Control (other animations stay)
-defaults write com.apple.dock launchanim -bool true           # bounce/zoom when an app opens
+defaults write com.apple.dock expose-animation-duration -float 0.1   # near-instant Mission Control
+defaults write com.apple.dock launchanim -bool false          # no bounce/zoom when an app opens
+defaults write com.apple.dock springboard-show-duration -float 0     # Launchpad without animation
+defaults write com.apple.dock springboard-hide-duration -float 0
+defaults write com.apple.dock springboard-page-duration -float 0
 # Dock with open apps only (Raycast becomes the launcher). Uncomment if you like it:
 # defaults write com.apple.dock static-only -bool true
 
-# --- Desktop: files and widgets visible, Stage Manager off, native window tiling on ---
+# --- Desktop: files and widgets visible, Stage Manager off, native window tiling off (yabai tiles) ---
 defaults write com.apple.finder CreateDesktop -bool true          # files and folders on the desktop
 defaults write com.apple.WindowManager HideDesktop -bool false    # "Show items: on Desktop"
 defaults write com.apple.WindowManager StandardHideWidgets -bool false   # widgets on the desktop
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 defaults write com.apple.WindowManager GloballyEnabled -bool false       # Stage Manager off
-# Drag a window to a screen edge to tile it (or fn+ctrl+arrows / Window > Move & Resize)
-defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool true
-defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool true      # drag to the top = fill the screen
+# Native edge-drag tiling would fight yabai over window frames
+defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
+defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool false
 
 # --- Menu bar ---
 # Hide the whole menu bar until you hover over it. Uncomment if you like it:
@@ -47,14 +50,22 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true       #
 
 # --- System ---
 defaults write NSGlobalDomain AppleInterfaceStyle -string Dark
-# Accent and text selection colors matching the terminal palette (blue #569CD6, selection #264F78)
+# Accent and text selection colors matching the terminal theme (Tango Dark blue #3465A4)
 defaults write NSGlobalDomain AppleAccentColor -int 4
-defaults write NSGlobalDomain AppleHighlightColor -string "0.149020 0.309804 0.470588 Other"
+defaults write NSGlobalDomain AppleHighlightColor -string "0.203922 0.396078 0.643137 Other"
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 defaults write NSGlobalDomain AppleShowScrollBars -string WhenScrolling
-# Window animations on (open/close and resize). An older version of this script turned them off.
-defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool true
-defaults delete NSGlobalDomain NSWindowResizeTime 2>/dev/null || true
+# Animations off: windows, resize, scrolling, Quick Look, full screen, Finder
+# (Mail's and "Reduce motion" are protected by macOS; set those by hand)
+defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false
+defaults write NSGlobalDomain NSWindowResizeTime -float 0.001
+defaults write NSGlobalDomain NSScrollAnimationEnabled -bool false
+defaults write NSGlobalDomain NSScrollViewRubberbanding -bool false
+defaults write NSGlobalDomain QLPanelAnimationDuration -float 0
+defaults write NSGlobalDomain NSDocumentRevisionsWindowTransformAnimation -bool false
+defaults write NSGlobalDomain NSToolbarFullScreenAnimationDuration -float 0
+defaults write NSGlobalDomain NSBrowserColumnAnimationSpeedMultiplier -float 0
+defaults write com.apple.finder DisableAllAnimations -bool true
 
 # --- Programmer keyboard (no autocorrect, fast key repeat) ---
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
