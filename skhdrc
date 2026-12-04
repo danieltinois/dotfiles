@@ -1,0 +1,27 @@
+# yabai hotkeys (no scripting addition). Modifier: option (alt). Linked as ~/.config/skhd/skhdrc.
+# alt-e/i/n/u/` are left free so accents keep working on the US keyboard.
+
+# focus window (vim keys)
+alt - h : yabai -m window --focus west
+alt - j : yabai -m window --focus south
+alt - k : yabai -m window --focus north
+alt - l : yabai -m window --focus east
+
+# swap windows
+shift + alt - h : yabai -m window --swap west
+shift + alt - j : yabai -m window --swap south
+shift + alt - k : yabai -m window --swap north
+shift + alt - l : yabai -m window --swap east
+
+# zoom (full screen inside the tiling, without changing Space)
+alt - f : yabai -m window --toggle zoom-fullscreen
+
+# float / back to tiling, centered
+alt - t : yabai -m window --toggle float --grid 4:4:1:1:2:2
+
+# rotate and balance the layout
+alt - r : yabai -m space --rotate 270
+shift + alt - 0 : yabai -m space --balance
+
+# toggle the current Space between bsp and float
+shift + alt - space : yabai -m space --layout "$(yabai -m query --spaces --space | jq -r 'if .type == "bsp" then "float" else "bsp" end')"

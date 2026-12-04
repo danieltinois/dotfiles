@@ -11,6 +11,8 @@ Guide and docs page, in English and Brazilian Portuguese: https://danieltinois.g
 | `macos.sh` | macOS preferences (Dock, Finder, keyboard) | run with `bash macos.sh` |
 | `ghostty.config` | Terminal | `~/.config/ghostty/config` |
 | `tmux.conf` | tmux for agents in panes (mouse, Shift+Enter and notifications for Claude Code, same colors) | `~/.config/tmux/tmux.conf` |
+| `yabairc` | yabai tiling (bsp, 8px gaps, settings windows float; no scripting addition) | `~/.config/yabai/yabairc` |
+| `skhdrc` | yabai hotkeys on option (focus/swap with hjkl, zoom, float, rotate) | `~/.config/skhd/skhdrc` |
 | `bat.config` | bat theme (delta uses the same via `git config delta.syntax-theme`) | `~/.config/bat/config` |
 | `lazygit.yml` | lazygit theme and delta diffs | `~/Library/Application Support/lazygit/config.yml` |
 | `atuin.toml` | Shell history (local only, no sync) | `~/.config/atuin/config.toml` |
@@ -113,6 +115,9 @@ ln -sfn $D/ai/skills/save-session ~/.claude/skills/save-session
 ln -sfn $D/ai/skills/project-panel ~/.claude/skills/project-panel
 bash $D/ai/claude/setup-ecc-memory.sh            # ECC plugin + rules, mcpvault, ai-memory
 ln -sfn $D/ghostty.config ~/.config/ghostty/config
+mkdir -p ~/.config/yabai ~/.config/skhd
+ln -sfn $D/yabairc ~/.config/yabai/yabairc
+ln -sfn $D/skhdrc ~/.config/skhd/skhdrc
 mkdir -p ~/.config/bat ~/.config/atuin "$HOME/Library/Application Support/lazygit"
 ln -sfn $D/bat.config ~/.config/bat/config
 ln -sfn $D/atuin.toml ~/.config/atuin/config.toml
