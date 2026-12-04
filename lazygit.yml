@@ -1,25 +1,25 @@
-# Same palette as ghostty.config (VS Code Dark+). Diffs go through delta, like git diff.
+# ANSI color names, so lazygit follows the Ghostty theme. Diffs go through delta, like git diff.
 gui:
   nerdFontsVersion: "3"
   theme:
     activeBorderColor:
-      - "#569CD6"
+      - blue
       - bold
     inactiveBorderColor:
-      - "#808080"
+      - default
     searchingActiveBorderColor:
-      - "#4EC9B0"
+      - cyan
       - bold
     optionsTextColor:
-      - "#569CD6"
+      - blue
     selectedLineBgColor:
-      - "#264F78"
+      - blue
     inactiveViewSelectedLineBgColor:
-      - "#2A2D2E"
+      - bold
     unstagedChangesColor:
-      - "#F48771"
+      - red
     defaultFgColor:
-      - "#D4D4D4"
+      - default
 git:
   diffRenderers:
     - colorArg: always
