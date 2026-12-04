@@ -43,6 +43,19 @@ Project rules (the repo's CLAUDE.md / AGENTS.md) always win over these.
 - Never read, print or commit `.env`, keys, tokens or credentials. Use `.env.example`.
 - Card/fintech projects: no personal data in logs, analytics or examples (Brazil's LGPD).
 
+## ECC (`ecc@ecc` plugin + `~/.claude/rules/ecc/`)
+- Use its skills and agents for workflows (`/ecc:plan`, tdd-workflow, code-review, security-review, build-fix,
+  `/context-budget`). Its rules are defaults: when they conflict, the repo's rules win, then this file, then ECC
+  (attribution, language, commit size, Mermaid flows, `--no-verify`, `.env`).
+
+## Memory (where to look before asking me)
+- Who I am, projects, studies, decisions written down: Obsidian vault `Cerebro` (MCP `obsidian`, skill `cerebro`;
+  the vault's `CLAUDE.md` routes to the right folder, read it instead of listing the whole vault).
+- Where the work on this folder stopped: the project panel (injected at session start) and ai-memory (MCP/CLI
+  `ai-memory`, written by hooks on every session). For "onde parei?", "continua", or a bug/decision from an
+  earlier session, search ai-memory before asking me.
+- The code itself: graphify (below).
+
 ## Large codebase context (graphify)
 - If the repo has `graphify-out/`, start with `graphify query "<question>"`, `graphify explain "<Symbol>"` or
   `graphify path "A" "B"` before grepping file by file. Read `graphify-out/GRAPH_REPORT.md` for an overview.
