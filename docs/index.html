@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dotfiles</title>
-<meta name="description" content="Daniel's macOS setup for running Claude Code and Codex with guardrails: agent rules, safety hooks, an OS sandbox, a status line and a few skills. In English and Brazilian Portuguese.">
+<meta name="description" content="Daniel's macOS setup for running Claude Code with guardrails: agent rules, safety hooks, an OS sandbox, a status line and a few skills. In English and Brazilian Portuguese.">
 <script>
   /* Pick the language before the page paints: ?lang=, then the saved choice, then the browser. */
   (function () {
@@ -233,8 +233,8 @@
 
     <pre class="art banner" role="img" aria-label="dotfiles"><span>██████<i>╗</i>  ██████<i>╗</i> ████████<i>╗</i>███████<i>╗</i>██<i>╗</i>██<i>╗</i>     ███████<i>╗</i>███████<i>╗</i></span><span>██<i>╔══</i>██<i>╗</i>██<i>╔═══</i>██<i>╗╚══</i>██<i>╔══╝</i>██<i>╔════╝</i>██<i>║</i>██<i>║</i>     ██<i>╔════╝</i>██<i>╔════╝</i></span><span>██<i>║</i>  ██<i>║</i>██<i>║</i>   ██<i>║</i>   ██<i>║</i>   █████<i>╗</i>  ██<i>║</i>██<i>║</i>     █████<i>╗</i>  ███████<i>╗</i></span><span>██<i>║</i>  ██<i>║</i>██<i>║</i>   ██<i>║</i>   ██<i>║</i>   ██<i>╔══╝</i>  ██<i>║</i>██<i>║</i>     ██<i>╔══╝</i>  <i>╚════</i>██<i>║</i></span><span>██████<i>╔╝╚</i>██████<i>╔╝</i>   ██<i>║</i>   ██<i>║</i>     ██<i>║</i>███████<i>╗</i>███████<i>╗</i>███████<i>║</i></span><span><i>╚═════╝</i>  <i>╚═════╝</i>    <i>╚═╝</i>   <i>╚═╝</i>     <i>╚═╝╚══════╝╚══════╝╚══════╝</i></span></pre>
     <p class="tagline">
-      <span data-l="en" lang="en">macOS + Claude Code + Codex, with guardrails</span>
-      <span data-l="pt" lang="pt-BR">macOS + Claude Code + Codex, com proteções</span>
+      <span data-l="en" lang="en">macOS + Claude Code, with guardrails</span>
+      <span data-l="pt" lang="pt-BR">macOS + Claude Code, com proteções</span>
     </p>
 
     <div class="fetchrow">
@@ -243,11 +243,11 @@
 <span class="teal">OS        </span>macOS, Apple Silicon
 <span class="teal">Shell     </span>zsh + powerlevel10k
 <span class="teal">Terminal  </span>Ghostty, JetBrains Mono
-<span class="teal">Agents    </span>Claude Code, Codex
-<span class="teal">Rules     </span>one AGENTS.md for both
+<span class="teal">Agents    </span>Claude Code
+<span class="teal">Rules     </span>one AGENTS.md
 <span class="teal">Hooks     </span>guard, format-on-edit, statusline
 <span class="teal">Sandbox   </span>Seatbelt + network allowlist
-<span class="teal">Skills    </span>save-session, codex/claude-review
+<span class="teal">Skills    </span>save-session, project-panel
 <span class="teal">Stack     </span>Flutter, NestJS, Next.js, Python
 <span class="teal">License   </span>MIT
 
@@ -258,11 +258,11 @@
 <span class="teal">OS        </span>macOS, Apple Silicon
 <span class="teal">Shell     </span>zsh + powerlevel10k
 <span class="teal">Terminal  </span>Ghostty, JetBrains Mono
-<span class="teal">Agentes   </span>Claude Code, Codex
-<span class="teal">Regras    </span>um AGENTS.md para os dois
+<span class="teal">Agentes   </span>Claude Code
+<span class="teal">Regras    </span>um AGENTS.md
 <span class="teal">Hooks     </span>guard, format-on-edit, statusline
 <span class="teal">Sandbox   </span>Seatbelt + lista de rede
-<span class="teal">Skills    </span>save-session, codex/claude-review
+<span class="teal">Skills    </span>save-session, project-panel
 <span class="teal">Stack     </span>Flutter, NestJS, Next.js, Python
 <span class="teal">Licença   </span>MIT
 
@@ -367,7 +367,7 @@
 ├── ghostty.config                  <span class="dim"># terminal font and colors</span>
 ├── tmux.conf                       <span class="dim"># agents in panes</span>
 ├── <span class="blue">ai/</span>
-│   ├── AGENTS.md                   <span class="dim"># rules for both agents</span>
+│   ├── AGENTS.md                   <span class="dim"># rules for the agent</span>
 │   ├── <span class="blue">claude/</span>
 │   │   ├── sandbox.json            <span class="dim"># block for settings.json</span>
 │   │   └── <span class="blue">scripts/</span>
@@ -375,8 +375,7 @@
 │   │       ├── format-on-edit.sh   <span class="dim"># formats after edits</span>
 │   │       └── statusline.sh       <span class="dim"># the 2-line status</span>
 │   └── <span class="blue">skills/</span>
-│       ├── codex-review/           <span class="dim"># Claude asks Codex</span>
-│       ├── claude-review/          <span class="dim"># Codex asks Claude</span>
+│       ├── project-panel/          <span class="dim"># Obsidian project panel</span>
 │       └── save-session/           <span class="dim"># save and resume</span>
 ├── <span class="blue">docs/</span>                           <span class="dim"># this page</span>
 ├── LICENSE                         <span class="dim"># MIT</span>
@@ -387,7 +386,7 @@
 ├── ghostty.config                  <span class="dim"># fonte e cores do terminal</span>
 ├── tmux.conf                       <span class="dim"># agentes em painéis</span>
 ├── <span class="blue">ai/</span>
-│   ├── AGENTS.md                   <span class="dim"># regras dos dois agentes</span>
+│   ├── AGENTS.md                   <span class="dim"># regras do agente</span>
 │   ├── <span class="blue">claude/</span>
 │   │   ├── sandbox.json            <span class="dim"># bloco do settings.json</span>
 │   │   └── <span class="blue">scripts/</span>
@@ -395,8 +394,7 @@
 │   │       ├── format-on-edit.sh   <span class="dim"># formata após editar</span>
 │   │       └── statusline.sh       <span class="dim"># a status de 2 linhas</span>
 │   └── <span class="blue">skills/</span>
-│       ├── codex-review/           <span class="dim"># Claude pede ao Codex</span>
-│       ├── claude-review/          <span class="dim"># Codex pede ao Claude</span>
+│       ├── project-panel/          <span class="dim"># painel no Obsidian</span>
 │       └── save-session/           <span class="dim"># salvar e retomar</span>
 ├── <span class="blue">docs/</span>                           <span class="dim"># esta página</span>
 ├── LICENSE                         <span class="dim"># MIT</span>
@@ -404,12 +402,12 @@
     </div>
     <h3><span data-l="en">Where things are linked</span><span data-l="pt">Onde cada coisa é linkada</span></h3>
     <ul class="plain" data-l="en" lang="en">
-      <li><code>ai/AGENTS.md</code> is both <code>~/.claude/CLAUDE.md</code> and <code>~/.codex/AGENTS.md</code>. One file, two agents, same rules. A repo's own CLAUDE.md or AGENTS.md always wins over it.</li>
+      <li><code>ai/AGENTS.md</code> is <code>~/.claude/CLAUDE.md</code>. A repo's own CLAUDE.md or AGENTS.md always wins over it.</li>
       <li><code>ai/claude/scripts/</code> is <code>~/.claude/scripts</code>, which the hooks in <code>~/.claude/settings.json</code> point at.</li>
       <li><code>~/.claude/settings.json</code> is not a symlink, because Claude Code rewrites it. The sandbox part is kept as a copy in <code>ai/claude/sandbox.json</code>.</li>
     </ul>
     <ul class="plain" data-l="pt" lang="pt-BR">
-      <li><code>ai/AGENTS.md</code> é ao mesmo tempo <code>~/.claude/CLAUDE.md</code> e <code>~/.codex/AGENTS.md</code>. Um arquivo, dois agentes, as mesmas regras. O CLAUDE.md ou AGENTS.md do próprio repo sempre ganha dele.</li>
+      <li><code>ai/AGENTS.md</code> é o <code>~/.claude/CLAUDE.md</code>. O CLAUDE.md ou AGENTS.md do próprio repo sempre ganha dele.</li>
       <li><code>ai/claude/scripts/</code> é <code>~/.claude/scripts</code>, para onde apontam os hooks do <code>~/.claude/settings.json</code>.</li>
       <li><code>~/.claude/settings.json</code> não é symlink porque o Claude Code reescreve esse arquivo. A parte do sandbox fica copiada em <code>ai/claude/sandbox.json</code>.</li>
     </ul>
@@ -522,20 +520,12 @@
       <dd>Say "save the session" and it writes a handoff to <code>.claude/sessions/</code>: what worked with evidence, what failed and why, and the exact next step. "resume the session" picks it up in a clean session, which beats a long compacted one.</dd>
       <dt>project-panel</dt>
       <dd>Keeps a panel note per project in the Obsidian vault: next action and open items, with the work history in one day note per day (<code>Dias/YYYY-MM-DD - panel.md</code>). The <code>project-panel.sh</code> hook loads it, plus the last block of the latest day note (or the Log when there is none), when a session starts, so any session picks the work up where it stopped. With no panel, it offers to create one. "update the project panel" patches it after a piece of work.</dd>
-      <dt>codex-review</dt>
-      <dd>"review with codex" sends the current diff to Codex for a second opinion before a commit or PR.</dd>
-      <dt>claude-review</dt>
-      <dd>The same, the other way around: Codex asks Claude.</dd>
     </dl>
     <dl class="rules" data-l="pt" lang="pt-BR">
       <dt>save-session</dt>
       <dd>Fale "salva a sessão" e ela escreve um handoff em <code>.claude/sessions/</code>: o que funcionou com evidência, o que falhou e por quê, e o próximo passo exato. "retoma a sessão" continua numa sessão limpa, o que rende mais que uma longa e compactada.</dd>
       <dt>project-panel</dt>
       <dd>Mantém uma nota de painel por projeto no vault do Obsidian: próxima ação e itens abertos, com o histórico em uma nota por dia (<code>Dias/YYYY-MM-DD - painel.md</code>). O hook <code>project-panel.sh</code> carrega o painel, mais o último bloco da nota do dia mais recente (ou o Log, se não houver), quando a sessão começa, então qualquer sessão retoma de onde parei. Sem painel, ele oferece criar um. "atualiza o painel" ajusta a nota depois de cada trabalho.</dd>
-      <dt>codex-review</dt>
-      <dd>"revisa com o codex" manda o diff atual para o Codex dar uma segunda opinião antes do commit ou do PR.</dd>
-      <dt>claude-review</dt>
-      <dd>O mesmo, ao contrário: o Codex pede ao Claude.</dd>
     </dl>
   </section>
 
@@ -557,12 +547,8 @@
         <p><span data-l="en">Link the agent rules, hooks, skills and terminal config.</span><span data-l="pt">Linke as regras dos agentes, os hooks, as skills e a config do terminal.</span></p>
         <div class="shell"><pre><span class="ps">$ </span>D=~/development/dotfiles
 <span class="ps">$ </span>ln -sfn $D/ai/AGENTS.md ~/.claude/CLAUDE.md
-<span class="ps">$ </span>ln -sfn $D/ai/AGENTS.md ~/.codex/AGENTS.md
 <span class="ps">$ </span>ln -sfn $D/ai/claude/scripts ~/.claude/scripts
-<span class="ps">$ </span>ln -sfn $D/ai/skills/codex-review ~/.claude/skills/codex-review
-<span class="ps">$ </span>ln -sfn $D/ai/skills/claude-review ~/.codex/skills/claude-review
 <span class="ps">$ </span>ln -sfn $D/ai/skills/save-session ~/.claude/skills/save-session
-<span class="ps">$ </span>ln -sfn $D/ai/skills/save-session ~/.codex/skills/save-session
 <span class="ps">$ </span>ln -sfn $D/ai/skills/project-panel ~/.claude/skills/project-panel
 <span class="ps">$ </span>ln -sfn $D/ghostty.config ~/.config/ghostty/config
 <span class="ps">$ </span>mkdir -p ~/.config/tmux && ln -sfn $D/tmux.conf ~/.config/tmux/tmux.conf</pre><button class="copy" type="button"></button></div>

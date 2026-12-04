@@ -1,6 +1,6 @@
 # dotfiles
 
-Daniel's dev setup (macOS, Apple Silicon), with a focus on running AI coding agents (Claude Code and Codex)
+Daniel's dev setup (macOS, Apple Silicon), with a focus on running Claude Code
 safely. Paths assume the repo lives at `~/development/dotfiles`; adjust them if you copy anything.
 
 Guide and docs page, in English and Brazilian Portuguese: https://danieltinois.github.io/dotfiles/
@@ -14,13 +14,11 @@ Guide and docs page, in English and Brazilian Portuguese: https://danieltinois.g
 | `bat.config` | bat theme (delta uses the same via `git config delta.syntax-theme`) | `~/.config/bat/config` |
 | `lazygit.yml` | lazygit theme and delta diffs | `~/Library/Application Support/lazygit/config.yml` |
 | `atuin.toml` | Shell history (local only, no sync) | `~/.config/atuin/config.toml` |
-| `ai/AGENTS.md` | Global rules for the agents | `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` |
+| `ai/AGENTS.md` | Global rules for the agent | `~/.claude/CLAUDE.md` |
 | `ai/claude/scripts/` | Claude Code hooks and status line | `~/.claude/scripts` |
 | `ai/claude/sandbox.json` | Claude Code sandbox config | copy into `~/.claude/settings.json` |
 | `ai/claude/permissions.json` | Read-only commands and MCP tools that run without a prompt | copy `permissions.allow` into `~/.claude/settings.json` |
-| `ai/skills/codex-review` | Claude asks Codex for a review | `~/.claude/skills/codex-review` |
-| `ai/skills/claude-review` | Codex asks Claude for a review | `~/.codex/skills/claude-review` |
-| `ai/skills/save-session` | Session handoff (save and resume) | `~/.claude/skills/save-session` and `~/.codex/skills/save-session` |
+| `ai/skills/save-session` | Session handoff (save and resume) | `~/.claude/skills/save-session` |
 | `ai/skills/project-panel` | Creates and updates the project panel in the Obsidian vault | `~/.claude/skills/project-panel` |
 
 ## Claude Code hooks (`~/.claude/settings.json`)
@@ -92,12 +90,8 @@ brew bundle --file ~/development/dotfiles/Brewfile
 bash ~/development/dotfiles/macos.sh
 D=~/development/dotfiles
 ln -sfn $D/ai/AGENTS.md ~/.claude/CLAUDE.md
-ln -sfn $D/ai/AGENTS.md ~/.codex/AGENTS.md
 ln -sfn $D/ai/claude/scripts ~/.claude/scripts
-ln -sfn $D/ai/skills/codex-review ~/.claude/skills/codex-review
-ln -sfn $D/ai/skills/claude-review ~/.codex/skills/claude-review
 ln -sfn $D/ai/skills/save-session ~/.claude/skills/save-session
-ln -sfn $D/ai/skills/save-session ~/.codex/skills/save-session
 ln -sfn $D/ai/skills/project-panel ~/.claude/skills/project-panel
 ln -sfn $D/ghostty.config ~/.config/ghostty/config
 mkdir -p ~/.config/bat ~/.config/atuin "$HOME/Library/Application Support/lazygit"
