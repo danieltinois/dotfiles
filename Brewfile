@@ -3,6 +3,7 @@
 tap "dart-lang/dart"
 tap "anomalyco/tap"
 tap "asmvik/formulae"
+tap "stablyai/orca"
 
 # --- Languages / runtimes ---
 brew "fnm"          # Node versions (reads .nvmrc / .node-version)
@@ -75,7 +76,7 @@ cask "betterdisplay"          # display scaling and resolutions
 
 # --- AI / agents ---
 cask "claude-code"
-cask "maestri"      # agent orchestrator (canvas of agents, terminals and floors)
+cask "stablyai/orca/orca"  # agent orchestrator (parallel agents, each in its own git worktree)
 brew "anomalyco/tap/opencode-v2"
 brew "ast-grep"     # structural search and refactor
 brew "scc"          # code count by language
