@@ -2,6 +2,8 @@
 
 tap "dart-lang/dart"
 tap "anomalyco/tap"
+tap "asmvik/formulae"
+tap "stablyai/orca"
 
 # --- Languages / runtimes ---
 brew "fnm"          # Node versions (reads .nvmrc / .node-version)
@@ -65,9 +67,16 @@ cask "xcodes-app"   # installs and switches Xcode versions
 cask "visual-studio-code"
 cask "obsidian"     # notes vault (Cérebro)
 cask "spotify"
+cask "superhuman"   # email
+
+# --- Window management ---
+brew "asmvik/formulae/yabai"  # tiling window manager (see yabairc)
+brew "asmvik/formulae/skhd"   # hotkeys for yabai (see skhdrc)
+cask "betterdisplay"          # display scaling and resolutions
 
 # --- AI / agents ---
 cask "claude-code"
+cask "stablyai/orca/orca"  # agent orchestrator (parallel agents, each in its own git worktree)
 brew "anomalyco/tap/opencode-v2"
 brew "ast-grep"     # structural search and refactor
 brew "scc"          # code count by language

@@ -21,23 +21,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  /* Colors come from ghostty.config in this repo (dark) and their light-theme inks. */
+  /* Colors come from ghostty.config in this repo (Builtin Tango Dark) and their light-theme inks.
+     Text accents use the bright half of the palette so they stay readable on pure black;
+     --dim and --rule are Tango aluminium tones (palette 8 is too dark for text on black). */
   :root {
-    --bg: #181818;
-    --fg: #D4D4D4;
-    --dim: #808080;
-    --rule: #2E2E2E;
-    --blue: #569CD6;
-    --teal: #4EC9B0;
-    --yellow: #DCDCAA;
-    --red: #F48771;
-    --green: #89D185;
-    --magenta: #C586C0;
-    --sel: #264F78;
-    --sel-fg: #FFFFFF;
-    --cursor: #AEAFAD;
-    --a0: #1E1E1E; --a1: #F48771; --a2: #89D185; --a3: #DCDCAA; --a4: #569CD6; --a5: #C586C0; --a6: #4EC9B0; --a7: #D4D4D4;
-    --a8: #808080; --a9: #F48771; --a10: #89D185; --a11: #DCDCAA; --a12: #569CD6; --a13: #C586C0; --a14: #4EC9B0; --a15: #FFFFFF;
+    --bg: #000000;
+    --fg: #FFFFFF;
+    --dim: #888A85;
+    --rule: #2E3436;
+    --blue: #729FCF;
+    --teal: #34E2E2;
+    --yellow: #FCE94F;
+    --red: #EF2929;
+    --green: #8AE234;
+    --magenta: #AD7FA8;
+    --sel: #B5D5FF;
+    --sel-fg: #000000;
+    --cursor: #FFFFFF;
+    --a0: #000000; --a1: #CC0000; --a2: #4E9A06; --a3: #C4A000; --a4: #3465A4; --a5: #75507B; --a6: #06989A; --a7: #D3D7CF;
+    --a8: #555753; --a9: #EF2929; --a10: #8AE234; --a11: #FCE94F; --a12: #729FCF; --a13: #AD7FA8; --a14: #34E2E2; --a15: #EEEEEC;
     color-scheme: dark;
   }
   @media (prefers-color-scheme: light) {
@@ -551,7 +553,9 @@
 <span class="ps">$ </span>ln -sfn $D/ai/skills/save-session ~/.claude/skills/save-session
 <span class="ps">$ </span>ln -sfn $D/ai/skills/project-panel ~/.claude/skills/project-panel
 <span class="ps">$ </span>ln -sfn $D/ghostty.config ~/.config/ghostty/config
-<span class="ps">$ </span>mkdir -p ~/.config/tmux && ln -sfn $D/tmux.conf ~/.config/tmux/tmux.conf</pre><button class="copy" type="button"></button></div>
+<span class="ps">$ </span>mkdir -p ~/.config/tmux && ln -sfn $D/tmux.conf ~/.config/tmux/tmux.conf
+<span class="ps">$ </span>mkdir -p ~/.config/yabai && ln -sfn $D/yabairc ~/.config/yabai/yabairc
+<span class="ps">$ </span>mkdir -p ~/.config/skhd && ln -sfn $D/skhdrc ~/.config/skhd/skhdrc</pre><button class="copy" type="button"></button></div>
       </li>
       <li>
         <p data-l="en" lang="en">Open <code>~/.claude/settings.json</code>, paste the <code>sandbox</code> block from <code>ai/claude/sandbox.json</code>, and register the hooks: <code>~/.claude/scripts/guard.sh</code> as PreToolUse, <code>format-on-edit.sh</code> as PostToolUse and <code>statusline.sh</code> as the status line. Add <code>~/.claude/scripts/project-panel.sh</code> under <code>SessionStart</code>, with the matcher <code>startup|resume|clear|compact</code> and a 5 second timeout.</p>

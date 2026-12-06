@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+# yabai without the scripting addition (SIP stays on): tiling and padding only.
+# Linked as ~/.config/yabai/yabairc. Shadow/opacity/animation options and Space focus need the scripting addition.
+
+yabai -m config \
+    layout                bsp          \
+    window_placement      second_child \
+    split_ratio           0.50         \
+    auto_balance          off          \
+    top_padding           8            \
+    bottom_padding        8            \
+    left_padding          8            \
+    right_padding         8            \
+    window_gap            8            \
+    mouse_follows_focus   off          \
+    focus_follows_mouse   off          \
+    mouse_modifier        fn           \
+    mouse_action1         move         \
+    mouse_action2         resize       \
+    mouse_drop_action     swap
+
+# Apps that stay floating (out of the tiling)
+yabai -m rule --add app="^(System Settings|Ajustes do Sistema|Calculator|Calculadora|Raycast|Archive Utility|Utilitário de Arquivo|BetterDisplay|App Store)$" manage=off
+yabai -m rule --add title="^(Preferences|Settings|Ajustes|Preferências)" manage=off
+
+echo "yabai configuration loaded.."
